@@ -43,6 +43,7 @@ public class POSApplication {
 
         // Creating Elements
         addNumberPadButtons();
+        addSaleMetrics();
 
         // Adding Panels
         window.add(saleMetrics, BorderLayout.NORTH);
@@ -81,6 +82,58 @@ public class POSApplication {
         // Behavior
         window.setLocationRelativeTo(null);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    private void addSaleMetrics(){
+        String[][] elements = {
+                // Title, Subtitle, Image
+                {"$0.00", "Total", null},
+                {"$0.00", "Cost Per Pound", null},
+                {"0.00lb", "Weight", null},
+                {"--", "Product", null},
+        };
+
+        for (String[] element : elements) {
+            JPanel saleMetric = new JPanel(new GridBagLayout()){
+                @Override public Insets getInsets(){ return new Insets(20, 0, 30, 0); }
+            };
+            saleMetric.setBorder(BorderFactory.createBevelBorder(0));
+            saleMetric.setVisible(true);
+
+            // TITLE
+            if (element[0] != null) {
+                JLabel title = new JLabel();
+                title.setText("<html><center>" + element[0]);
+                title.setFont(new Font("Calibri", Font.PLAIN, 80));
+                title.setVisible(true);
+                // Constraints
+                GridBagConstraints titleConstraints = new GridBagConstraints();
+                titleConstraints.gridx = 0;
+                titleConstraints.gridy = 0;
+                titleConstraints.weighty = 0.66;
+                titleConstraints.fill = GridBagConstraints.BOTH;
+                // Add
+                saleMetric.add(title, titleConstraints);
+            }
+
+            // SUBTITLE
+            if (element[1] != null) {
+                JLabel subtitle = new JLabel();
+                subtitle.setText("<html><center>" + element[1]);
+                subtitle.setFont(new Font("Calibri", Font.PLAIN, 30));
+                subtitle.setVisible(true);
+                // Constraints
+                GridBagConstraints subtitleConstraints = new GridBagConstraints();
+                subtitleConstraints.gridx = 0;
+                subtitleConstraints.gridy = 1;
+                subtitleConstraints.weighty = 0.33;
+                subtitleConstraints.fill = GridBagConstraints.BOTH;
+                // Add
+                saleMetric.add(subtitle, subtitleConstraints);
+            }
+
+            saleMetrics.add(saleMetric);
+        }
     }
 
     private void addNumberPadButtons(){
