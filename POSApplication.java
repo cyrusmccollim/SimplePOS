@@ -90,7 +90,7 @@ public class POSApplication {
                 {"$0.00", "Total", null},
                 {"$0.00", "Cost Per Pound", null},
                 {"0.00lb", "Weight", null},
-                {"--", "Product", null},
+                {null, null, "elements\\search_icon.png"},
         };
 
         for (String[] element : elements) {
@@ -132,8 +132,20 @@ public class POSApplication {
                 saleMetric.add(subtitle, subtitleConstraints);
             }
 
+            // IMAGE
+            if (element[2] != null){
+                JLabel imageLabel = new JLabel();
+                Image imageScaled = new ImageIcon(element[2]).getImage().getScaledInstance(100, 100, Image.SCALE_SMOOTH);
+                imageLabel.setIcon(new ImageIcon(imageScaled));
+                saleMetric.add(imageLabel);
+            }
+
             saleMetrics.add(saleMetric);
         }
+    }
+
+    private void populateProducts(){
+        // TBI
     }
 
     private void addNumberPadButtons(){
