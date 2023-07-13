@@ -196,7 +196,7 @@ public class POSApplication {
     }
 
     private void addNumberPadButtons(){
-        String[] buttons = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "Del", "0", "Enter", "Set", "Find", "Print"};
+        String[] buttons = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "elements\\delete_icon.png", "0", "elements\\enter_icon.png", "elements\\settings_icon.png", "elements\\search_icon.png", "elements\\printer_icon.png"};
 
         for (String element : buttons) {
             JButton button = new JButton();
@@ -206,8 +206,15 @@ public class POSApplication {
                 button.setBorder(BorderFactory.createBevelBorder(0));
 
 
-            button.setText(element);
-            button.setFont(new Font("Calibri", Font.PLAIN, (Utility.isInteger(element)) ? 50 : 35));
+            if (Utility.isInteger(element)){
+                button.setText(element);
+                button.setVerticalTextPosition(JButton.CENTER);
+                button.setVerticalAlignment(JButton.CENTER);
+                button.setFont(new Font("Calibri", Font.PLAIN, (Utility.isInteger(button.getText())) ? 50 : 35));
+            } else {
+                Image imageScaled = new ImageIcon(element).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
+                button.setIcon(new ImageIcon(imageScaled));
+            }
 
             numberPad.add(button);
         }
