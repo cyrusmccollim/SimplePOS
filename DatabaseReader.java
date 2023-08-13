@@ -10,7 +10,7 @@ public class DatabaseReader {
             for (String fileLine : fileLines)
                 dataLines.add(fileLine.strip().split(","));
         } catch (Exception e){
-            System.out.println("Unable to read file.");
+            Logger.addLog("Unable to read file: " + path);
         }
         return dataLines;
     }
