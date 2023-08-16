@@ -17,7 +17,7 @@ public class Product {
         this.panel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                System.out.println(Product.this.name);
+                POSApplication.handleClick(Product.this);
             }
         });
     }
