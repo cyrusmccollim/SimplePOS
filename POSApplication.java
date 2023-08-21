@@ -1,6 +1,5 @@
 import javax.swing.*;
 import java.awt.*;
-import java.util.*;
 
 public class POSApplication {
     // Window
@@ -153,59 +152,8 @@ public class POSApplication {
     }
 
     private void addElementsToProducts(){
-        // Loads product data from database.
-        ArrayList<String[]> productData = DatabaseReader.readFile("data\\mock_database.csv");
-
-        // Adds data to the products panel.
-        for (String[] productInfo : productData){
-            // This inner-panel holds the title, cost, and code for one product.
-            JPanel product = new JPanel(new GridBagLayout()){
-                @Override public Insets getInsets(){
-                    return new Insets(10, 0, 10, 0); }
-            };
-            product.setPreferredSize(new Dimension(100, 100));
-            product.setBackground(AppColors.DARK_BLUE);
-            product.setBorder(BorderFactory.createBevelBorder(0));
-            product.setVisible(true);
-
-            // Used to adjust spacing between data elements with inner-panel.
-            GridBagConstraints constraints = new GridBagConstraints();
-
-            try {
-                // Adds code to product inner-panel.
-                JLabel code = new JLabel(productInfo[2], JLabel.CENTER);
-                    code.setForeground(Color.white);
-                    code.setHorizontalAlignment(JLabel.CENTER);
-                    code.setFont(new Font("Calibri", Font.PLAIN, 15));
-                    constraints.gridx = 0;
-                    constraints.gridy = 0;
-                    constraints.weighty = 0.25;
-                product.add(code, constraints);
-                // Adds title to product inner-panel.
-                JLabel title = new JLabel(productInfo[0]);
-                    title.setForeground(Color.white);
-                    title.setHorizontalAlignment(JLabel.CENTER);
-                    title.setPreferredSize(new Dimension(200, 25));
-                    title.setFont(new Font("Calibri", Font.PLAIN, 20));
-                    constraints.gridx = 0;
-                    constraints.gridy = 1;
-                    constraints.weighty = 0.50;
-                product.add(title, constraints);
-                // Adds cost to product inner-panel.
-                JLabel cost = new JLabel(productInfo[1]);
-                    cost.setForeground(Color.white);
-                    cost.setHorizontalAlignment(JLabel.CENTER);
-                    cost.setFont(new Font("Calibri", Font.PLAIN, 15));
-                    constraints.gridx = 0;
-                    constraints.gridy = 2;
-                    constraints.weighty = 0.25;
-                product.add(cost, constraints);
-            // Skips adding the inner-panel if a product's data is corrupt.
-            } catch (Exception e){
-                continue;
-            }
-            // Adds inner-panel to products panel.
-            products.add(product);
+        for (Product product : DatabaseReader.readProducts("data\\\\mock_database.csv")){
+            products.add(product.panel);
         }
     }
 
