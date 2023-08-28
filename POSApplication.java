@@ -27,11 +27,7 @@ public class POSApplication {
                                    (int) (displayResolution.height * 0.75)); // 75% of the display's resolution at the 16:9 ratio.
 
         // Initializes the main panels.
-        saleMetrics = new JPanel(new GridLayout(1, 4, 20, 20)){
-            @Override public Insets getInsets(){
-                return new Insets(20, 20, 20, 20);
-            }
-        };
+        saleMetrics = new SaleMetrics().panel;
 
         products = new Products("data\\mock_database.csv").panel;
 
@@ -46,7 +42,6 @@ public class POSApplication {
         configurePanelSettings();
 
         // Populates the elements within panels.
-        addElementsToSaleMetrics();
         addElementsToNumberPad();
 
         // Adds sale metrics panel to window.
@@ -97,53 +92,6 @@ public class POSApplication {
         // Behavior
         window.setLocationRelativeTo(null);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-    }
-
-    private void addElementsToSaleMetrics(){
-        String[] titles = {"$0.00", "$0.00", "0.00lb", "--"};
-        String[] subtitles = {"Total", "Cost/lb", "Weight", "Product"};
-
-        for (int i = 0; i < titles.length; i++) {
-            JPanel saleMetric = new JPanel(new GridBagLayout()){
-                @Override public Insets getInsets(){
-                    return new Insets(20, 0, 30, 0);
-                }
-            };
-            saleMetric.setBorder(BorderFactory.createBevelBorder(0));
-            saleMetric.setVisible(true);
-
-            GridBagConstraints constraints = new GridBagConstraints();
-
-            // TITLE
-            JLabel title = new JLabel();
-                title.setPreferredSize(new Dimension(300, 100));
-                title.setText("<html><center>" + titles[i]);
-                title.setHorizontalAlignment(JLabel.CENTER);
-                title.setFont(new Font("Calibri", Font.PLAIN, 80));
-                title.setVisible(true);
-                // Constraints
-                constraints.gridx = 0;
-                constraints.gridy = 0;
-                constraints.weighty = 0.66;
-                constraints.fill = GridBagConstraints.BOTH;
-            saleMetric.add(title, constraints);
-
-            // SUBTITLE
-            JLabel subtitle = new JLabel();
-                subtitle.setPreferredSize(new Dimension(300, 30));
-                subtitle.setText("<html><center>" + subtitles[i]);
-                subtitle.setHorizontalAlignment(JLabel.CENTER);
-                subtitle.setFont(new Font("Calibri", Font.PLAIN, 25));
-                subtitle.setVisible(true);
-                // Constraints
-                constraints.gridx = 0;
-                constraints.gridy = 1;
-                constraints.weighty = 0.33;
-                constraints.fill = GridBagConstraints.BOTH;
-            saleMetric.add(subtitle, constraints);
-
-            saleMetrics.add(saleMetric);
-        }
     }
 
     private void addElementsToNumberPad(){
