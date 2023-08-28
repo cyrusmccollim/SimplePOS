@@ -33,11 +33,7 @@ public class POSApplication {
             }
         };
 
-        products = new JPanel(new GridLayout(0, 4, 20, 20)){
-            @Override public Insets getInsets(){
-                return new Insets(30, 30, 30, 30);
-            }
-        };
+        products = new Products("data\\mock_database.csv").panel;
 
         numberPad = new JPanel(new GridLayout(5, 3,15, 15)){
             @Override public Insets getInsets(){
@@ -51,7 +47,6 @@ public class POSApplication {
 
         // Populates the elements within panels.
         addElementsToSaleMetrics();
-        addElementsToProducts();
         addElementsToNumberPad();
 
         // Adds sale metrics panel to window.
@@ -148,12 +143,6 @@ public class POSApplication {
             saleMetric.add(subtitle, constraints);
 
             saleMetrics.add(saleMetric);
-        }
-    }
-
-    private void addElementsToProducts(){
-        for (Product product : DatabaseReader.readProducts("data\\\\mock_database.csv")){
-            products.add(product.panel);
         }
     }
 
