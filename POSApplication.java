@@ -1,23 +1,23 @@
 import javax.swing.*;
+import javax.xml.crypto.Data;
 import java.awt.*;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
+import java.util.*;
 
 public class POSApplication {
+
     // Window
-    private final JFrame window;
-    private final Dimension windowSize;
+    private static JFrame window;
+    private static Dimension windowSize;
 
     // Panels
-    private final JPanel saleMetrics;
-    private final JPanel products;
-    private final JPanel numberPad;
-
-    // Main
-    public static void main(String[] args) {
-        new POSApplication();
-    }
+    private static JPanel saleMetricsPanel;
+    private static JPanel productsPanel;
+    private static JPanel numberPadPanel;
 
     // Constructor
-    public POSApplication(){
+    public  POSApplication(String productDataPath){
         // Initializes the frame.
         window = new JFrame();
 
@@ -26,70 +26,67 @@ public class POSApplication {
         windowSize = new Dimension((int) (displayResolution.height * 0.75 * 16.0 / 9.0),
                                    (int) (displayResolution.height * 0.75)); // 75% of the display's resolution at the 16:9 ratio.
 
-        // Initializes the main panels.
-        saleMetrics = new SaleMetrics().panel;
 
-        products = new Products("data\\mock_database.csv").panel;
+        saleMetricsPanel = new SaleMetrics().panel;
+        productsPanel = new Products(productDataPath).panel;
 
-        numberPad = new JPanel(new GridLayout(5, 3,15, 15)){
+        numberPadPanel = new JPanel(new GridLayout(5, 3,15, 15)){
             @Override public Insets getInsets(){
                 return new Insets(15, 15, 15, 15);
             }
         };
 
-        // Settings for the window and main panels.
-        configureWindowSettings();
-        configurePanelSettings();
-
         // Populates the elements within panels.
         addElementsToNumberPad();
 
-        // Adds sale metrics panel to window.
-        window.getContentPane().add(saleMetrics, BorderLayout.NORTH);
+        // Settings for the window and main panels.
+        configureWindowSettings();
+        configurePanelSettings();
+        updateWindow();
+    }
 
-        // Adds product panel to window.
-        JScrollPane productsPane = new JScrollPane(products);
-            productsPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-            productsPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
-        window.getContentPane().add(productsPane, BorderLayout.CENTER);
+    public static void handleClick(Product product){
+        // saleMetricsPanel = new SaleMetrics(product).panel;
+        // updateWindow();
+    }
+
+    private static void updateWindow(){
+        // Adds sale metrics panel to window.
+        window.getContentPane().add(saleMetricsPanel, BorderLayout.NORTH);
 
         // Adds number pad panel to window.
-        window.getContentPane().add(numberPad, BorderLayout.EAST);
+        window.getContentPane().add(numberPadPanel, BorderLayout.EAST);
+
+        // Adds product panel to window.
+        JScrollPane productsPane = new JScrollPane(productsPanel);
+        productsPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        productsPane.setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_ALWAYS);
+        window.getContentPane().add(productsPane, BorderLayout.CENTER);
 
         // Launches the window.
         window.setVisible(true);
     }
 
-    private void configurePanelSettings(){
-        // Bounds
-        saleMetrics.setBounds(0, 0, windowSize.width, (int) (windowSize.height * 0.250));
-        products.setBounds(0, saleMetrics.getHeight(), (int) (windowSize.width * 0.6666), windowSize.height - saleMetrics.getHeight());
-        numberPad.setBounds(products.getWidth(), saleMetrics.getHeight(), (int) (windowSize.width * 0.3333), windowSize.height - saleMetrics.getHeight());
+    private static void configurePanelSettings(){
+        saleMetricsPanel.setBounds(0, 0, windowSize.width, (int) (windowSize.height * 0.250));
+        productsPanel.setBounds(0, saleMetricsPanel.getHeight(), (int) (windowSize.width * 0.6666), windowSize.height - saleMetricsPanel.getHeight());
+        numberPadPanel.setBounds(productsPanel.getWidth(), saleMetricsPanel.getHeight(), (int) (windowSize.width * 0.3333), windowSize.height - saleMetricsPanel.getHeight());
 
-        // Backgrounds
-        saleMetrics.setBackground(AppColors.ORANGE);
-        products.setBackground(AppColors.BLUE);
-        numberPad.setBackground(AppColors.BLUE);
+        saleMetricsPanel.setBackground(AppColors.ORANGE);
+        productsPanel.setBackground(AppColors.BLUE);
+        numberPadPanel.setBackground(AppColors.BLUE);
 
-        // Border Styles
-        saleMetrics.setBorder(BorderFactory.createBevelBorder(0));
-        products.setBorder(BorderFactory.createBevelBorder(0));
-        numberPad.setBorder(BorderFactory.createBevelBorder(0));
+        saleMetricsPanel.setBorder(BorderFactory.createBevelBorder(0));
+        productsPanel.setBorder(BorderFactory.createBevelBorder(0));
+        numberPadPanel.setBorder(BorderFactory.createBevelBorder(0));
     }
 
-    private void configureWindowSettings(){
-        // Identity
+    private static void configureWindowSettings(){
         window.setTitle("POS System");
         window.setIconImage(new ImageIcon("elements\\window_icon.png").getImage());
-
-        // Sizing
         window.setMinimumSize(windowSize);
         window.setResizable(false);
-
-        // Layout
         window.setLayout(new BorderLayout());
-
-        // Behavior
         window.setLocationRelativeTo(null);
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
@@ -113,7 +110,7 @@ public class POSApplication {
                 button.setIcon(new ImageIcon(imageScaled));
             }
 
-            numberPad.add(button);
+            numberPadPanel.add(button);
         }
     }
 }
