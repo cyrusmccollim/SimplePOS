@@ -1,3 +1,5 @@
+package pos;
+
 import java.awt.*;
 
 public class AppColors {
