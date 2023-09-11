@@ -1,5 +1,7 @@
 package pos;
 
+import pos.util.Logger;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.util.ArrayList;
@@ -14,7 +16,7 @@ public class DatabaseReader {
         try {
             reader = new BufferedReader(new FileReader(path));
         } catch (Exception e) {
-            Logger.addLog("Unable to read file: " + path);
+            Logger.error("Unable to read file: " + path, e);
             return null;
         }
 
@@ -25,7 +27,7 @@ public class DatabaseReader {
                 productInfo = productAttributes.strip().split(",");
                 products.add(new Product(productInfo[0], Double.parseDouble(productInfo[1]), productInfo[2]));
             } catch (Exception e){
-                Logger.addLog("Unable to parse product. Data: " + Arrays.toString(productInfo));
+                Logger.warning("Unable to parse product. Data: " + Arrays.toString(productInfo));
             }
         }
 
