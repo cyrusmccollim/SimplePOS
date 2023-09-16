@@ -7,22 +7,10 @@ import javax.swing.*;
 public class SaleMetrics {
     public JPanel panel;
 
-    Product product;
     ArrayList<SaleMetric> saleMetrics;
 
     public SaleMetrics(){
-        this.product = null;
         saleMetrics = DatabaseReader.retrieveSaleMetrics();
-        panel = createSaleMetricsPanel();
-    }
-
-    public SaleMetrics(Product product){
-        this.product = product;
-        saleMetrics = new ArrayList<>();
-            saleMetrics.add(new SaleMetric("Total", "0.0"));
-            saleMetrics.add(new SaleMetric("Cost/lb", String.valueOf(product.price)));
-            saleMetrics.add(new SaleMetric("Weight", "0.0"));
-            saleMetrics.add(new SaleMetric("Name", String.valueOf(product.name)));
         panel = createSaleMetricsPanel();
     }
 

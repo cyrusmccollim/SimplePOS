@@ -1,27 +1,24 @@
 package pos;
 
+import pos.model.Product;
 import pos.app.ThemeManager;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 
-public class Product {
+public class ProductView {
     public final JPanel panel;
 
-    public final String CPU;
-    public final String name;
-    public final double price;
+    private final Product product;
 
-    public Product(String name, double price, String CPU){
-        this.CPU = CPU;
-        this.name = name;
-        this.price = price;
+    public ProductView(Product product){
+        this.product = product;
         this.panel = createProductPanel();
         this.panel.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
-                POSApplication.handleClick(Product.this);
+                System.out.println(product.getName());
             }
         });
     }
@@ -38,7 +35,7 @@ public class Product {
 
         GridBagConstraints constraints = new GridBagConstraints();
 
-        JLabel CPULabel = new JLabel(CPU);
+        JLabel CPULabel = new JLabel(product.getCpu());
             CPULabel.setForeground(Color.white);
             CPULabel.setHorizontalAlignment(JLabel.CENTER);
             CPULabel.setFont(new Font("Calibri", Font.PLAIN, 15));
@@ -47,7 +44,7 @@ public class Product {
             constraints.weighty = 0.25;
         productPanel.add(CPULabel, constraints);
 
-        JLabel nameLabel = new JLabel(name);
+        JLabel nameLabel = new JLabel(product.getName());
             nameLabel.setForeground(Color.white);
             nameLabel.setHorizontalAlignment(JLabel.CENTER);
             nameLabel.setPreferredSize(new Dimension(200, 25));
@@ -57,7 +54,7 @@ public class Product {
             constraints.weighty = 0.50;
         productPanel.add(nameLabel, constraints);
 
-        JLabel priceLabel = new JLabel(String.valueOf(price));
+        JLabel priceLabel = new JLabel(String.valueOf(product.getPrice()));
             priceLabel.setForeground(Color.white);
             priceLabel.setHorizontalAlignment(JLabel.CENTER);
             priceLabel.setFont(new Font("Calibri", Font.PLAIN, 15));

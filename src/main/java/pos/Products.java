@@ -1,5 +1,7 @@
 package pos;
 
+import pos.model.Product;
+
 import javax.swing.*;
 import java.awt.*;
 import java.util.ArrayList;
@@ -22,7 +24,7 @@ public class Products {
         };
 
         for (Product p : products){
-            productsPanel.add(p.panel);
+            productsPanel.add(new ProductView(p).panel);
         }
 
         return productsPanel;
