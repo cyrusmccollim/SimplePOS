@@ -16,6 +16,11 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+    // FlatLaf - Modern Swing Look and Feel
+    implementation 'com.formdev:flatlaf:3.2.1'
+}
+
 application {
     mainClass = 'pos.Main'
 }
