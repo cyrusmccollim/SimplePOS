@@ -1,3 +1,5 @@
+package pos;
+
 public class Utility {
     public static boolean isInteger(String input){
         try {

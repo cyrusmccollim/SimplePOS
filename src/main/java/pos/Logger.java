@@ -1,3 +1,5 @@
+package pos;
+
 public class Logger {
     private static String LOG;
 

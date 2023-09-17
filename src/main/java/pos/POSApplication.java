@@ -1,3 +1,5 @@
+package pos;
+
 import javax.swing.*;
 import java.awt.*;
 
