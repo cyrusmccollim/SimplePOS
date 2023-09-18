@@ -1,5 +1,6 @@
 package pos;
 
+import pos.ui.components.ProductCard;
 import pos.model.Product;
 
 import javax.swing.*;
@@ -24,7 +25,7 @@ public class Products {
         };
 
         for (Product p : products){
-            productsPanel.add(new ProductView(p).panel);
+            productsPanel.add(new ProductCard(p));
         }
 
         return productsPanel;
