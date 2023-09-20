@@ -1,5 +1,7 @@
 package pos;
 
+import pos.app.ThemeManager;
+
 import javax.swing.*;
 import java.awt.*;
 
@@ -70,9 +72,9 @@ public class POSApplication {
         productsPanel.setBounds(0, saleMetricsPanel.getHeight(), (int) (windowSize.width * 0.6666), windowSize.height - saleMetricsPanel.getHeight());
         numberPadPanel.setBounds(productsPanel.getWidth(), saleMetricsPanel.getHeight(), (int) (windowSize.width * 0.3333), windowSize.height - saleMetricsPanel.getHeight());
 
-        saleMetricsPanel.setBackground(AppColors.ORANGE);
-        productsPanel.setBackground(AppColors.BLUE);
-        numberPadPanel.setBackground(AppColors.BLUE);
+        saleMetricsPanel.setBackground(ThemeManager.getInstance().getOrangeColor());
+        productsPanel.setBackground(ThemeManager.getInstance().getSecondaryColor());
+        numberPadPanel.setBackground(ThemeManager.getInstance().getSecondaryColor());
 
         saleMetricsPanel.setBorder(BorderFactory.createBevelBorder(0));
         productsPanel.setBorder(BorderFactory.createBevelBorder(0));

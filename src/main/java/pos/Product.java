@@ -1,5 +1,7 @@
 package pos;
 
+import pos.app.ThemeManager;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
@@ -30,7 +32,7 @@ public class Product {
                 return new Insets(10, 0, 10, 0); }
         };
         productPanel.setPreferredSize(new Dimension(100, 100));
-        productPanel.setBackground(AppColors.DARK_BLUE);
+        productPanel.setBackground(ThemeManager.getInstance().getAccentColor());
         productPanel.setBorder(BorderFactory.createBevelBorder(0));
         productPanel.setVisible(true);
 
