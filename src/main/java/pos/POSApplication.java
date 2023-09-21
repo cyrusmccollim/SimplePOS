@@ -2,6 +2,7 @@ package pos;
 
 import pos.app.ApplicationState;
 import pos.app.ThemeManager;
+import pos.ui.components.MetricPanel;
 import pos.ui.panels.ProductsPanel;
 import pos.util.Utility;
 
@@ -30,7 +31,11 @@ public class POSApplication {
                                    (int) (displayResolution.height * 0.75)); // 75% of the display's resolution at the 16:9 ratio.
 
 
-        saleMetricsPanel = new SaleMetrics().panel;
+        saleMetricsPanel = new JPanel(new GridLayout(1, 4, 20, 20));
+        String[] metrics = {"Total", "Items", "Weight", "Selected"};
+        for (String metric : metrics) {
+            saleMetricsPanel.add(new MetricPanel(metric));
+        }
         ApplicationState.getInstance().initialize();
         productsPanel = new ProductsPanel();
 
