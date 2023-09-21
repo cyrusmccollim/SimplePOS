@@ -1,7 +1,5 @@
 package pos;
 
-import pos.model.Product;
-import pos.util.Logger;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -10,31 +8,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class DatabaseReader {
-    public static ArrayList<Product> readProducts(String path) {
-        ArrayList<Product> products = new ArrayList<>();
-
-        BufferedReader reader;
-        try {
-            reader = new BufferedReader(new FileReader(path));
-        } catch (Exception e) {
-            Logger.error("Unable to read file: " + path, e);
-            return null;
-        }
-
-        List<String> lines = reader.lines().toList();
-        String[] productInfo = {};
-        for (String productAttributes : lines){
-            try {
-                productInfo = productAttributes.strip().split(",");
-                products.add(new Product(products.size() + 1, productInfo[0], Double.parseDouble(productInfo[1]), productInfo[2]));
-            } catch (Exception e){
-                Logger.warning("Unable to parse product. Data: " + Arrays.toString(productInfo));
-            }
-        }
-
-        return products;
-    }
-
     public static ArrayList<SaleMetric> retrieveSaleMetrics(){
         ArrayList<SaleMetric> saleMetrics = new ArrayList<>();
 
