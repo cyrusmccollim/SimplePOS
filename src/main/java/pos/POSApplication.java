@@ -3,8 +3,8 @@ package pos;
 import pos.app.ApplicationState;
 import pos.app.ThemeManager;
 import pos.ui.components.MetricPanel;
+import pos.ui.components.NumberPad;
 import pos.ui.panels.ProductsPanel;
-import pos.util.Utility;
 
 import javax.swing.*;
 import java.awt.*;
@@ -39,14 +39,7 @@ public class POSApplication {
         ApplicationState.getInstance().initialize();
         productsPanel = new ProductsPanel();
 
-        numberPadPanel = new JPanel(new GridLayout(5, 3,15, 15)){
-            @Override public Insets getInsets(){
-                return new Insets(15, 15, 15, 15);
-            }
-        };
-
-        // Populates the elements within panels.
-        addElementsToNumberPad();
+        numberPadPanel = new NumberPad();
 
         // Settings for the window and main panels.
         configureWindowSettings();
@@ -95,26 +88,4 @@ public class POSApplication {
         window.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     }
 
-    private void addElementsToNumberPad(){
-        // Holds text/image for number pad buttons.
-        String[] buttonData = {"1", "2", "3", "4", "5", "6", "7", "8", "9", "elements\\delete_icon.png", "0", "elements\\enter_icon.png", "elements\\settings_icon.png", "elements\\search_icon.png", "elements\\printer_icon.png"};
-
-        // Adds buttons to number pad panel.
-        for (String element : buttonData) {
-            JButton button = new JButton();
-                button.setFocusable(false);
-                button.setPreferredSize(new Dimension(100, 150));
-                button.setBorder(BorderFactory.createBevelBorder(0));
-
-            if (Utility.isInteger(element)){
-                button.setText(element);
-                button.setFont(new Font("Calibri", Font.PLAIN, 50));
-            } else {
-                Image imageScaled = new ImageIcon(element).getImage().getScaledInstance(50, 50, Image.SCALE_SMOOTH);
-                button.setIcon(new ImageIcon(imageScaled));
-            }
-
-            numberPadPanel.add(button);
-        }
-    }
 }
