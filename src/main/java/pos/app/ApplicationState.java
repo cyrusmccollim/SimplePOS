@@ -1,6 +1,7 @@
 package pos.app;
 
 import pos.db.ProductDAO;
+import pos.model.Cart;
 import pos.model.Product;
 
 import java.util.List;
@@ -11,6 +12,7 @@ import java.util.List;
 public class ApplicationState {
     private static final ApplicationState INSTANCE = new ApplicationState();
 
+    private Cart cart;
     private List<Product> products;
     private Product selectedProduct;
     private String currentInput;
@@ -24,6 +26,7 @@ public class ApplicationState {
     }
 
     private ApplicationState() {
+        this.cart = new Cart();
         this.currentInput = "";
         this.inputMode = InputMode.NONE;
     }
@@ -64,6 +67,16 @@ public class ApplicationState {
             }
         }
         return null;
+    }
+
+    // Cart management
+    public Cart getCart() {
+        return cart;
+    }
+
+    public void clearCart() {
+        cart.clear();
+        currentInput = "";
     }
 
     // Products management
@@ -141,4 +154,17 @@ public class ApplicationState {
         this.currentInput = "";
     }
 
+    // Convenience methods
+    public void addToCart(Product product) {
+        if (currentInput.isEmpty()) {
+            cart.addItem(product);
+        } else {
+            cart.addItem(product, getCurrentInputAsDouble());
+            clearInput();
+        }
+    }
+
+    public void addToCart(Product product, double quantity) {
+        cart.addItem(product, quantity);
+    }
 }
