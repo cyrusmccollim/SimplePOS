@@ -229,4 +229,8 @@ public class POSApplication extends JFrame {
         }
     }
 
+
+    public void refreshCart() {
+        cartPanel.updateCart();
+    }
 }

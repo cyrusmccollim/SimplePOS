@@ -1,5 +1,7 @@
 package pos.ui.components;
 
+import pos.app.ApplicationState;
+import pos.app.POSApplication;
 import pos.app.ThemeManager;
 import pos.model.Product;
 import pos.util.Utility;
@@ -82,6 +84,10 @@ public class ProductCard extends JPanel {
     }
 
     private void handleClicked() {
+        // Add product to cart
+        ApplicationState.getInstance().addToCart(product);
+        POSApplication.getInstance().refreshCart();
+
         // Visual feedback
         selected = true;
         applySelectedStyle();
