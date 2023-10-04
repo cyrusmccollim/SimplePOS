@@ -177,6 +177,11 @@ public class POSApplication extends JFrame {
     }
 
     private void registerKeyboardShortcut() {
+        // Ctrl+F for search
+        getRootPane().registerKeyboardAction(e -> productsPanel.focusSearch(),
+                KeyStroke.getKeyStroke("ctrl F"),
+                JComponent.WHEN_IN_FOCUSED_WINDOW);
+
         // Escape to clear input
         getRootPane().registerKeyboardAction(e -> clearInput(),
                 KeyStroke.getKeyStroke("ESCAPE"),
@@ -186,6 +191,7 @@ public class POSApplication extends JFrame {
     private void handleNumberPadAction(String key) {
         switch (key) {
             case NumberPad.DELETE -> handleDelete();
+            case NumberPad.SEARCH -> productsPanel.focusSearch();
             default -> {
                 // Numeric input handled by ApplicationState
                 updateMetricsFromInput();

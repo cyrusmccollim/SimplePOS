@@ -7,6 +7,8 @@ import pos.ui.components.ProductCard;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.util.List;
 
@@ -15,12 +17,17 @@ import java.util.List;
  */
 public class ProductsPanel extends JPanel {
     private final JPanel productsGrid;
+    private final JTextField searchField = new JTextField();
     private List<ProductCard> productCards;
 
     public ProductsPanel() {
         setLayout(new BorderLayout(10, 10));
         setBorder(new EmptyBorder(10, 10, 10, 10));
         setBackground(ThemeManager.getInstance().getBackgroundColor());
+
+        // Search panel
+        JPanel searchPanel = createSearchPanel();
+        add(searchPanel, BorderLayout.NORTH);
 
         // Products grid
         productsGrid = new JPanel(new GridLayout(0, 4, 15, 15));
@@ -39,6 +46,54 @@ public class ProductsPanel extends JPanel {
         loadProducts();
     }
 
+    private JPanel createSearchPanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 0));
+        panel.setBackground(ThemeManager.getInstance().getPanelBackgroundColor());
+        panel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(ThemeManager.getInstance().getSecondaryColor(), 1, true),
+                new EmptyBorder(10, 15, 10, 15)
+        ));
+
+        JLabel searchLabel = new JLabel("Search:");
+        searchLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        searchLabel.setForeground(ThemeManager.getInstance().getTextColor());
+        panel.add(searchLabel, BorderLayout.WEST);
+
+        searchField.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        searchField.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        searchField.setForeground(ThemeManager.getInstance().getTextColor());
+        searchField.setBorder(new EmptyBorder(5, 10, 5, 10));
+        searchField.setToolTipText("Search products by name or CPU code");
+
+        // Add search listener
+        searchField.getDocument().addDocumentListener(new DocumentListener() {
+            @Override
+            public void insertUpdate(DocumentEvent e) {
+                filterProducts();
+            }
+
+            @Override
+            public void removeUpdate(DocumentEvent e) {
+                filterProducts();
+            }
+
+            @Override
+            public void changedUpdate(DocumentEvent e) {
+                filterProducts();
+            }
+        });
+
+        panel.add(searchField, BorderLayout.CENTER);
+
+        // Keyboard shortcut hint
+        JLabel hintLabel = new JLabel("(Ctrl+F)");
+        hintLabel.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+        hintLabel.setForeground(ThemeManager.getInstance().getTextSecondaryColor());
+        panel.add(hintLabel, BorderLayout.EAST);
+
+        return panel;
+    }
+
     private void loadProducts() {
         productsGrid.removeAll();
         productCards = new java.util.ArrayList<>();
@@ -55,6 +110,24 @@ public class ProductsPanel extends JPanel {
         productsGrid.repaint();
     }
 
+    private void filterProducts() {
+        String query = searchField.getText().trim().toLowerCase();
+
+        for (ProductCard card : productCards) {
+            if (query.isEmpty()) {
+                card.setVisible(true);
+            } else {
+                Product product = card.getProduct();
+                boolean matches = product.getName().toLowerCase().contains(query) ||
+                        product.getCpu().toLowerCase().contains(query);
+                card.setVisible(matches);
+            }
+        }
+
+        productsGrid.revalidate();
+        productsGrid.repaint();
+    }
+
     /**
      * Refreshes the products from the database.
      */
@@ -64,11 +137,28 @@ public class ProductsPanel extends JPanel {
     }
 
     /**
+     * Clears the search field and shows all products.
+     */
+    public void clearSearch() {
+        searchField.setText("");
+        filterProducts();
+    }
+
+    /**
+     * Focuses the search field.
+     */
+    public void focusSearch() {
+        searchField.requestFocusInWindow();
+    }
+
+    /**
      * Updates the panel's theme colors.
      */
     public void updateTheme() {
         setBackground(ThemeManager.getInstance().getBackgroundColor());
         productsGrid.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        searchField.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        searchField.setForeground(ThemeManager.getInstance().getTextColor());
 
         for (ProductCard card : productCards) {
             card.updateTheme();
