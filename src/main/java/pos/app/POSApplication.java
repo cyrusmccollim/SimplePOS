@@ -1,5 +1,6 @@
 package pos.app;
 
+import pos.db.DatabaseManager;
 import pos.model.Cart;
 import pos.model.Transaction;
 import pos.model.TransactionItem;
@@ -54,6 +55,8 @@ public class POSApplication extends JFrame {
     }
 
     private void initialize() {
+        DatabaseManager.getInstance().initializeSchema();
+
         // Initialize application state
         ApplicationState.getInstance().initialize();
 
