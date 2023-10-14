@@ -1,6 +1,7 @@
 package pos;
 
 import pos.app.ThemeManager;
+import pos.util.Utility;
 
 import javax.swing.*;
 import java.awt.*;
@@ -43,11 +44,6 @@ public class POSApplication {
         configureWindowSettings();
         configurePanelSettings();
         updateWindow();
-    }
-
-    public static void handleClick(Product product){
-        // saleMetricsPanel = new SaleMetrics(product).panel;
-        // updateWindow();
     }
 
     private static void updateWindow(){

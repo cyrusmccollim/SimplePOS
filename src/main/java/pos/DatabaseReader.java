@@ -1,5 +1,6 @@
 package pos;
 
+import pos.model.Product;
 import pos.util.Logger;
 
 import java.io.BufferedReader;
@@ -25,7 +26,7 @@ public class DatabaseReader {
         for (String productAttributes : lines){
             try {
                 productInfo = productAttributes.strip().split(",");
-                products.add(new Product(productInfo[0], Double.parseDouble(productInfo[1]), productInfo[2]));
+                products.add(new Product(products.size() + 1, productInfo[0], Double.parseDouble(productInfo[1]), productInfo[2]));
             } catch (Exception e){
                 Logger.warning("Unable to parse product. Data: " + Arrays.toString(productInfo));
             }
