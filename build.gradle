@@ -19,6 +19,12 @@ repositories {
 dependencies {
     // FlatLaf - Modern Swing Look and Feel
     implementation 'com.formdev:flatlaf:3.2.1'
+
+    // SQLite JDBC Driver
+    implementation 'org.xerial:sqlite-jdbc:3.43.0.0'
+
+    // SLF4J Simple binding for logging
+    implementation 'org.slf4j:slf4j-simple:2.0.9'
 }
 
 application {
