@@ -1,14 +1,16 @@
 package pos.app;
 
+import com.formdev.flatlaf.FlatDarkLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.formdev.flatlaf.FlatLightLaf;
+import pos.util.Config;
 import pos.util.Logger;
 
 import javax.swing.*;
 import java.awt.*;
 
 /**
- * Manages application themes .
+ * Manages application themes (light/dark modes).
  */
 public class ThemeManager {
     private static final ThemeManager INSTANCE = new ThemeManager();
@@ -21,8 +23,19 @@ public class ThemeManager {
     public static final Color LIGHT_TEXT = new Color(30, 30, 30);
     public static final Color LIGHT_TEXT_SECONDARY = new Color(100, 100, 100);
 
+    public static final Color DARK_BG = new Color(40, 40, 44);
+    public static final Color DARK_PANEL_BG = new Color(50, 50, 54);
+    public static final Color DARK_ACCENT = new Color(100, 149, 237);
+    public static final Color DARK_SECONDARY = new Color(70, 130, 200);
+    public static final Color DARK_ORANGE = new Color(255, 160, 90);
+    public static final Color DARK_TEXT = new Color(240, 240, 240);
+    public static final Color DARK_TEXT_SECONDARY = new Color(180, 180, 180);
+
+    private boolean darkMode = false;
 
     private ThemeManager() {
+        String savedTheme = Config.getInstance().getTheme();
+        this.darkMode = "dark".equalsIgnoreCase(savedTheme);
     }
 
     public static ThemeManager getInstance() {
@@ -34,7 +47,7 @@ public class ThemeManager {
      */
     public void applyTheme() {
         try {
-            FlatLaf laf = new FlatLightLaf();
+            FlatLaf laf = darkMode ? new FlatDarkLaf() : new FlatLightLaf();
             UIManager.setLookAndFeel(laf);
 
             // Apply custom colors
@@ -45,22 +58,64 @@ public class ThemeManager {
                 SwingUtilities.updateComponentTreeUI(window);
             }
 
-            Logger.info("Applied theme");
+            Logger.info("Applied " + (darkMode ? "dark" : "light") + " theme");
         } catch (Exception e) {
             Logger.error("Failed to apply theme", e);
         }
     }
 
     private void applyCustomColors() {
-        UIManager.put("Panel.background", LIGHT_PANEL_BG);
-        UIManager.put("Button.background", LIGHT_SECONDARY);
-        UIManager.put("Button.foreground", LIGHT_TEXT);
-        UIManager.put("Label.foreground", LIGHT_TEXT);
-        UIManager.put("TextField.background", LIGHT_PANEL_BG);
-        UIManager.put("TextField.foreground", LIGHT_TEXT);
-        UIManager.put("List.background", LIGHT_PANEL_BG);
-        UIManager.put("List.foreground", LIGHT_TEXT);
-        UIManager.put("ScrollPane.background", LIGHT_PANEL_BG);
+        if (darkMode) {
+            // Dark theme colors
+            UIManager.put("Panel.background", DARK_PANEL_BG);
+            UIManager.put("Button.background", DARK_SECONDARY);
+            UIManager.put("Button.foreground", DARK_TEXT);
+            UIManager.put("Label.foreground", DARK_TEXT);
+            UIManager.put("TextField.background", DARK_BG);
+            UIManager.put("TextField.foreground", DARK_TEXT);
+            UIManager.put("List.background", DARK_BG);
+            UIManager.put("List.foreground", DARK_TEXT);
+            UIManager.put("ScrollPane.background", DARK_BG);
+        } else {
+            // Light theme colors
+            UIManager.put("Panel.background", LIGHT_PANEL_BG);
+            UIManager.put("Button.background", LIGHT_SECONDARY);
+            UIManager.put("Button.foreground", LIGHT_TEXT);
+            UIManager.put("Label.foreground", LIGHT_TEXT);
+            UIManager.put("TextField.background", LIGHT_PANEL_BG);
+            UIManager.put("TextField.foreground", LIGHT_TEXT);
+            UIManager.put("List.background", LIGHT_PANEL_BG);
+            UIManager.put("List.foreground", LIGHT_TEXT);
+            UIManager.put("ScrollPane.background", LIGHT_PANEL_BG);
+        }
+    }
+
+    /**
+     * Toggles between light and dark themes.
+     */
+    public void toggleTheme() {
+        darkMode = !darkMode;
+        Config.getInstance().setTheme(darkMode ? "dark" : "light");
+        Config.getInstance().save();
+        applyTheme();
+    }
+
+    /**
+     * Sets the theme to light or dark.
+     *
+     * @param dark true for dark theme, false for light theme
+     */
+    public void setDarkMode(boolean dark) {
+        if (this.darkMode != dark) {
+            this.darkMode = dark;
+            Config.getInstance().setTheme(dark ? "dark" : "light");
+            Config.getInstance().save();
+            applyTheme();
+        }
+    }
+
+    public boolean isDarkMode() {
+        return darkMode;
     }
 
     /**
@@ -69,7 +124,7 @@ public class ThemeManager {
      * @return The accent color
      */
     public Color getAccentColor() {
-        return LIGHT_ACCENT;
+        return darkMode ? DARK_ACCENT : LIGHT_ACCENT;
     }
 
     /**
@@ -78,7 +133,7 @@ public class ThemeManager {
      * @return The secondary color
      */
     public Color getSecondaryColor() {
-        return LIGHT_SECONDARY;
+        return darkMode ? DARK_SECONDARY : LIGHT_SECONDARY;
     }
 
     /**
@@ -87,7 +142,7 @@ public class ThemeManager {
      * @return The background color
      */
     public Color getBackgroundColor() {
-        return LIGHT_BG;
+        return darkMode ? DARK_BG : LIGHT_BG;
     }
 
     /**
@@ -96,7 +151,7 @@ public class ThemeManager {
      * @return The panel background color
      */
     public Color getPanelBackgroundColor() {
-        return LIGHT_PANEL_BG;
+        return darkMode ? DARK_PANEL_BG : LIGHT_PANEL_BG;
     }
 
     /**
@@ -105,7 +160,7 @@ public class ThemeManager {
      * @return The text color
      */
     public Color getTextColor() {
-        return LIGHT_TEXT;
+        return darkMode ? DARK_TEXT : LIGHT_TEXT;
     }
 
     /**
@@ -114,7 +169,7 @@ public class ThemeManager {
      * @return The secondary text color
      */
     public Color getTextSecondaryColor() {
-        return LIGHT_TEXT_SECONDARY;
+        return darkMode ? DARK_TEXT_SECONDARY : LIGHT_TEXT_SECONDARY;
     }
 
     /**
@@ -123,6 +178,6 @@ public class ThemeManager {
      * @return The orange color
      */
     public Color getOrangeColor() {
-        return LIGHT_ORANGE;
+        return darkMode ? DARK_ORANGE : LIGHT_ORANGE;
     }
 }

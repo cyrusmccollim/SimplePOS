@@ -14,6 +14,7 @@ public class SettingsPanel extends JPanel {
     private final JTextField storeNameField = new JTextField(30);
     private final JTextField storeAddressField = new JTextField(30);
     private final JTextField receiptFolderField = new JTextField(30);
+    private final JCheckBox darkModeCheckBox = new JCheckBox("Dark Mode");
 
     public SettingsPanel() {
         setLayout(new BorderLayout(10, 10));
@@ -112,6 +113,25 @@ public class SettingsPanel extends JPanel {
         receiptFolderField.setForeground(ThemeManager.getInstance().getTextColor());
         panel.add(receiptFolderField, gbc);
 
+        // Theme
+        gbc.gridy = row++;
+        gbc.gridx = 0;
+        gbc.weightx = 0;
+        JLabel themeLabel = new JLabel("Theme:");
+        themeLabel.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        themeLabel.setForeground(ThemeManager.getInstance().getTextColor());
+        panel.add(themeLabel, gbc);
+
+        gbc.gridx = 1;
+        gbc.weightx = 1.0;
+        darkModeCheckBox.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+        darkModeCheckBox.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        darkModeCheckBox.setForeground(ThemeManager.getInstance().getTextColor());
+        darkModeCheckBox.addActionListener(e -> {
+            ThemeManager.getInstance().setDarkMode(darkModeCheckBox.isSelected());
+        });
+        panel.add(darkModeCheckBox, gbc);
+
         return panel;
     }
 
@@ -145,6 +165,7 @@ public class SettingsPanel extends JPanel {
         storeNameField.setText(config.getStoreName());
         storeAddressField.setText(config.getStoreAddress());
         receiptFolderField.setText(config.getReceiptFolder());
+        darkModeCheckBox.setSelected(ThemeManager.getInstance().isDarkMode());
     }
 
     private void saveSettings() {
@@ -152,6 +173,8 @@ public class SettingsPanel extends JPanel {
         config.setStoreName(storeNameField.getText().trim());
         config.setStoreAddress(storeAddressField.getText().trim());
         config.setReceiptFolder(receiptFolderField.getText().trim());
+        config.setTheme(darkModeCheckBox.isSelected() ? "dark" : "light");
+        config.save();
 
         JOptionPane.showMessageDialog(this,
                 "Settings saved successfully.",
@@ -163,6 +186,7 @@ public class SettingsPanel extends JPanel {
         storeNameField.setText("POS Store");
         storeAddressField.setText("123 Main Street");
         receiptFolderField.setText("receipts");
+        darkModeCheckBox.setSelected(false);
     }
 
     /**
@@ -170,6 +194,8 @@ public class SettingsPanel extends JPanel {
      */
     public void updateTheme() {
         setBackground(ThemeManager.getInstance().getBackgroundColor());
+        darkModeCheckBox.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        darkModeCheckBox.setForeground(ThemeManager.getInstance().getTextColor());
         revalidate();
         repaint();
     }

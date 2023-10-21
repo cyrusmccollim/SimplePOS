@@ -423,6 +423,26 @@ public class POSApplication extends JFrame {
         }
     }
 
+    /**
+     * Updates all theme-dependent components.
+     */
+    public void updateTheme() {
+        ThemeManager.getInstance().applyTheme();
+
+        // Update all panels
+        productsPanel.updateTheme();
+        cartPanel.updateTheme();
+        checkoutPanel.updateTheme();
+        historyPanel.updateTheme();
+        settingsPanel.updateTheme();
+        numberPad.updateTheme();
+
+        for (MetricPanel panel : metricPanels) {
+            panel.updateTheme();
+        }
+
+        SwingUtilities.updateComponentTreeUI(this);
+    }
 
     public void refreshCart() {
         cartPanel.updateCart();
