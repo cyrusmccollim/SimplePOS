@@ -13,6 +13,7 @@ import pos.ui.dialogs.ReceiptDialog;
 import pos.ui.panels.CheckoutPanel;
 import pos.ui.panels.HistoryPanel;
 import pos.ui.panels.ProductsPanel;
+import pos.ui.panels.SettingsPanel;
 import pos.util.Config;
 import pos.util.Logger;
 
@@ -34,6 +35,7 @@ public class POSApplication extends JFrame {
     private CartPanel cartPanel;
     private CheckoutPanel checkoutPanel;
     private HistoryPanel historyPanel;
+    private SettingsPanel settingsPanel;
     private MetricPanel[] metricPanels;
     private NumberPad numberPad;
 
@@ -43,6 +45,7 @@ public class POSApplication extends JFrame {
     private static final String PRODUCTS_VIEW = "PRODUCTS";
     private static final String CHECKOUT_VIEW = "CHECKOUT";
     private static final String HISTORY_VIEW = "HISTORY";
+    private static final String SETTINGS_VIEW = "SETTINGS";
 
     // Current view
     private String currentView = PRODUCTS_VIEW;
@@ -123,6 +126,7 @@ public class POSApplication extends JFrame {
         cartPanel = new CartPanel();
         checkoutPanel = new CheckoutPanel();
         historyPanel = new HistoryPanel();
+        settingsPanel = new SettingsPanel();
 
         // Create number pad
         numberPad = new NumberPad();
@@ -143,6 +147,7 @@ public class POSApplication extends JFrame {
         mainContent.add(createProductsView(), PRODUCTS_VIEW);
         mainContent.add(createCheckoutView(), CHECKOUT_VIEW);
         mainContent.add(historyPanel, HISTORY_VIEW);
+        mainContent.add(settingsPanel, SETTINGS_VIEW);
 
         add(mainContent, BorderLayout.CENTER);
 
@@ -204,8 +209,8 @@ public class POSApplication extends JFrame {
         panel.setBackground(ThemeManager.getInstance().getPanelBackgroundColor());
         panel.setBorder(new EmptyBorder(10, 10, 10, 10));
 
-        String[] buttonLabels = {"Products", "Checkout", "History"};
-        String[] views = {PRODUCTS_VIEW, CHECKOUT_VIEW, HISTORY_VIEW};
+        String[] buttonLabels = {"Products", "Checkout", "History", "Settings"};
+        String[] views = {PRODUCTS_VIEW, CHECKOUT_VIEW, HISTORY_VIEW, SETTINGS_VIEW};
 
         for (int i = 0; i < buttonLabels.length; i++) {
             JButton button = new JButton(buttonLabels[i]);
@@ -251,6 +256,7 @@ public class POSApplication extends JFrame {
         switch (key) {
             case NumberPad.ENTER -> handleEnter();
             case NumberPad.DELETE -> handleDelete();
+            case NumberPad.SETTINGS -> switchView(SETTINGS_VIEW);
             case NumberPad.SEARCH -> productsPanel.focusSearch();
             case NumberPad.PRINT -> handlePrint();
             default -> {
