@@ -1,6 +1,8 @@
 package pos;
 
+import pos.app.ApplicationState;
 import pos.app.ThemeManager;
+import pos.ui.panels.ProductsPanel;
 import pos.util.Utility;
 
 import javax.swing.*;
@@ -29,7 +31,8 @@ public class POSApplication {
 
 
         saleMetricsPanel = new SaleMetrics().panel;
-        productsPanel = new Products(productDataPath).panel;
+        ApplicationState.getInstance().initialize();
+        productsPanel = new ProductsPanel();
 
         numberPadPanel = new JPanel(new GridLayout(5, 3,15, 15)){
             @Override public Insets getInsets(){
