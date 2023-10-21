@@ -13,8 +13,19 @@ public class ApplicationState {
 
     private List<Product> products;
     private Product selectedProduct;
+    private String currentInput;
+    private InputMode inputMode;
+
+    public enum InputMode {
+        QUANTITY,
+        PRICE,
+        SEARCH,
+        NONE
+    }
 
     private ApplicationState() {
+        this.currentInput = "";
+        this.inputMode = InputMode.NONE;
     }
 
     public static ApplicationState getInstance() {
@@ -83,6 +94,51 @@ public class ApplicationState {
 
     public void setSelectedProduct(Product product) {
         this.selectedProduct = product;
+    }
+
+    // Input management
+    public String getCurrentInput() {
+        return currentInput;
+    }
+
+    public void appendInput(String digit) {
+        this.currentInput += digit;
+    }
+
+    public void deleteLastInputChar() {
+        if (!currentInput.isEmpty()) {
+            currentInput = currentInput.substring(0, currentInput.length() - 1);
+        }
+    }
+
+    public void clearInput() {
+        this.currentInput = "";
+    }
+
+    public double getCurrentInputAsDouble() {
+        try {
+            return Double.parseDouble(currentInput);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    public int getCurrentInputAsInt() {
+        try {
+            return Integer.parseInt(currentInput);
+        } catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    // Input mode management
+    public InputMode getInputMode() {
+        return inputMode;
+    }
+
+    public void setInputMode(InputMode mode) {
+        this.inputMode = mode;
+        this.currentInput = "";
     }
 
 }
