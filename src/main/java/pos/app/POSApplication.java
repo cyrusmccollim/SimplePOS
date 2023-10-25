@@ -15,6 +15,7 @@ import pos.ui.panels.HistoryPanel;
 import pos.ui.panels.ProductsPanel;
 import pos.ui.panels.SettingsPanel;
 import pos.util.Config;
+import pos.util.IconManager;
 import pos.util.Logger;
 
 import javax.swing.*;
@@ -107,7 +108,7 @@ public class POSApplication extends JFrame {
 
         // Try to set window icon
         try {
-            setIconImage(new ImageIcon("elements/window_icon.png").getImage());
+            setIconImage(IconManager.getInstance().getImage(IconManager.POS, 64, 64));
         } catch (Exception e) {
             Logger.warning("Could not load window icon: " + e.getMessage());
         }
