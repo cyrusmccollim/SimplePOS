@@ -1,0 +1,196 @@
+package pos.app;
+
+import pos.ui.components.MetricPanel;
+import pos.ui.components.NumberPad;
+import pos.ui.panels.ProductsPanel;
+import pos.util.Logger;
+
+import javax.swing.*;
+import javax.swing.border.EmptyBorder;
+import java.awt.*;
+
+/**
+ * Main application window for the POS System.
+ */
+public class POSApplication extends JFrame {
+    private static POSApplication instance;
+
+    // Panels
+    private ProductsPanel productsPanel;
+    private MetricPanel[] metricPanels;
+    private NumberPad numberPad;
+
+    // Navigation
+    private JPanel mainContent;
+    private CardLayout cardLayout;
+    private static final String PRODUCTS_VIEW = "PRODUCTS";
+
+    // Current view
+    private String currentView = PRODUCTS_VIEW;
+
+    /**
+     * Gets the singleton instance of the application.
+     */
+    public static POSApplication getInstance() {
+        return instance;
+    }
+
+    public POSApplication() {
+        instance = this;
+        initialize();
+    }
+
+    private void initialize() {
+        // Initialize application state
+        ApplicationState.getInstance().initialize();
+
+        // Apply theme
+        ThemeManager.getInstance().applyTheme();
+
+        // Configure window
+        configureWindow();
+
+        // Create components
+        createComponents();
+
+        // Layout
+        layoutComponents();
+
+        // Register listeners
+        registerListeners();
+
+        // Set default view
+        showProductsView();
+
+        Logger.info("POS Application initialized successfully");
+    }
+
+    private void configureWindow() {
+        setTitle("POS System");
+
+        // Set window size to 75% of screen at 16:9 aspect ratio
+        Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+        int height = (int) (screenSize.height * 0.75);
+        int width = (int) (height * 16.0 / 9.0);
+
+        setMinimumSize(new Dimension(1200, 800));
+        setPreferredSize(new Dimension(width, height));
+        setResizable(true);
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // Try to set window icon
+        try {
+            setIconImage(new ImageIcon("elements/window_icon.png").getImage());
+        } catch (Exception e) {
+            Logger.warning("Could not load window icon: " + e.getMessage());
+        }
+    }
+
+    private void createComponents() {
+        // Create metric panels
+        metricPanels = new MetricPanel[4];
+        metricPanels[0] = new MetricPanel("Total", "$0.00");
+        metricPanels[1] = new MetricPanel("Items", "0");
+        metricPanels[2] = new MetricPanel("Weight", "0.0");
+        metricPanels[3] = new MetricPanel("Selected", "--");
+
+        // Create main panels
+        productsPanel = new ProductsPanel();
+
+        // Create number pad
+        numberPad = new NumberPad();
+    }
+
+    private void layoutComponents() {
+        setLayout(new BorderLayout(10, 10));
+
+        // Top: Metrics panel
+        JPanel metricsPanel = createMetricsPanel();
+        add(metricsPanel, BorderLayout.NORTH);
+
+        // Center: Main content with card layout
+        cardLayout = new CardLayout();
+        mainContent = new JPanel(cardLayout);
+        mainContent.setBackground(ThemeManager.getInstance().getBackgroundColor());
+
+        mainContent.add(createProductsView(), PRODUCTS_VIEW);
+
+        add(mainContent, BorderLayout.CENTER);
+
+        // Right: Number pad and cart
+        JPanel rightPanel = createRightPanel();
+        add(rightPanel, BorderLayout.EAST);
+
+    }
+
+    private JPanel createMetricsPanel() {
+        JPanel panel = new JPanel(new GridLayout(1, 4, 10, 10));
+        panel.setBackground(ThemeManager.getInstance().getOrangeColor());
+        panel.setBorder(new EmptyBorder(10, 15, 10, 15));
+
+        for (MetricPanel metric : metricPanels) {
+            JPanel wrapper = new JPanel(new BorderLayout());
+            wrapper.setBackground(ThemeManager.getInstance().getOrangeColor());
+            wrapper.add(metric, BorderLayout.CENTER);
+            panel.add(wrapper);
+        }
+
+        return panel;
+    }
+
+    private JPanel createProductsView() {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        panel.add(productsPanel, BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel createRightPanel() {
+        JPanel panel = new JPanel(new BorderLayout(10, 10));
+        panel.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        panel.setBorder(new EmptyBorder(10, 10, 10, 10));
+        panel.setPreferredSize(new Dimension(350, 0));
+
+        // Number pad
+        panel.add(numberPad, BorderLayout.SOUTH);
+
+        return panel;
+    }
+
+    private void registerListeners() {
+        // Number pad listener
+        numberPad.addNumberPadListener(this::handleNumberPadAction);
+
+    }
+
+    private void handleNumberPadAction(String key) {
+        switch (key) {
+            default -> {
+                // Numeric input handled by ApplicationState
+                updateMetricsFromInput();
+            }
+        }
+    }
+
+    private void updateMetricsFromInput() {
+        String input = ApplicationState.getInstance().getCurrentInput();
+        if (!input.isEmpty()) {
+            metricPanels[3].setValue("Qty: " + input);
+        }
+    }
+
+    private void switchView(String view) {
+        currentView = view;
+        cardLayout.show(mainContent, view);
+
+        // Update window title
+        setTitle("POS System - " +
+                view.substring(0, 1).toUpperCase() + view.substring(1).toLowerCase());
+    }
+
+    private void showProductsView() {
+        switchView(PRODUCTS_VIEW);
+    }
+
+}
