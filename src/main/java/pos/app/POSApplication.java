@@ -172,14 +172,34 @@ public class POSApplication extends JFrame {
         // Cart update listener
         cartPanel.addCartUpdateListener(this::handleCartUpdate);
 
+        // Keyboard shortcuts
+        registerKeyboardShortcut();
+    }
+
+    private void registerKeyboardShortcut() {
+        // Escape to clear input
+        getRootPane().registerKeyboardAction(e -> clearInput(),
+                KeyStroke.getKeyStroke("ESCAPE"),
+                JComponent.WHEN_IN_FOCUSED_WINDOW);
     }
 
     private void handleNumberPadAction(String key) {
         switch (key) {
+            case NumberPad.DELETE -> handleDelete();
             default -> {
                 // Numeric input handled by ApplicationState
                 updateMetricsFromInput();
             }
+        }
+    }
+
+    private void handleDelete() {
+        // Delete from cart if item selected
+        int selectedIndex = cartPanel.getSelectedIndex();
+        if (selectedIndex >= 0) {
+            ApplicationState.getInstance().getCart().removeItem(selectedIndex);
+            cartPanel.updateCart();
+            updateMetrics();
         }
     }
 
@@ -206,6 +226,12 @@ public class POSApplication extends JFrame {
 
     private void showProductsView() {
         switchView(PRODUCTS_VIEW);
+    }
+
+    private void clearInput() {
+        ApplicationState.getInstance().clearInput();
+        numberPad.clearDisplay();
+        updateMetrics();
     }
 
     private void updateMetrics() {
