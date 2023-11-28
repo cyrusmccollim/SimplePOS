@@ -1,5 +1,7 @@
 package pos.app;
 
+import pos.model.Cart;
+import pos.ui.components.CartPanel;
 import pos.ui.components.MetricPanel;
 import pos.ui.components.NumberPad;
 import pos.ui.panels.ProductsPanel;
@@ -17,6 +19,7 @@ public class POSApplication extends JFrame {
 
     // Panels
     private ProductsPanel productsPanel;
+    private CartPanel cartPanel;
     private MetricPanel[] metricPanels;
     private NumberPad numberPad;
 
@@ -97,6 +100,7 @@ public class POSApplication extends JFrame {
 
         // Create main panels
         productsPanel = new ProductsPanel();
+        cartPanel = new CartPanel();
 
         // Create number pad
         numberPad = new NumberPad();
@@ -152,6 +156,9 @@ public class POSApplication extends JFrame {
         panel.setBorder(new EmptyBorder(10, 10, 10, 10));
         panel.setPreferredSize(new Dimension(350, 0));
 
+        // Cart panel
+        panel.add(cartPanel, BorderLayout.CENTER);
+
         // Number pad
         panel.add(numberPad, BorderLayout.SOUTH);
 
@@ -162,6 +169,9 @@ public class POSApplication extends JFrame {
         // Number pad listener
         numberPad.addNumberPadListener(this::handleNumberPadAction);
 
+        // Cart update listener
+        cartPanel.addCartUpdateListener(this::handleCartUpdate);
+
     }
 
     private void handleNumberPadAction(String key) {
@@ -171,6 +181,11 @@ public class POSApplication extends JFrame {
                 updateMetricsFromInput();
             }
         }
+    }
+
+    private void handleCartUpdate() {
+        updateMetrics();
+
     }
 
     private void updateMetricsFromInput() {
@@ -191,6 +206,27 @@ public class POSApplication extends JFrame {
 
     private void showProductsView() {
         switchView(PRODUCTS_VIEW);
+    }
+
+    private void updateMetrics() {
+        Cart cart = ApplicationState.getInstance().getCart();
+
+        // Total
+        metricPanels[0].setPriceValue(cart.getTotal());
+
+        // Items count
+        metricPanels[1].setValue(String.valueOf(cart.getItemCount()));
+
+        // Total quantity
+        metricPanels[2].setValue(String.format("%.1f", cart.getTotalQuantity()));
+
+        // Selected product (from input)
+        String input = ApplicationState.getInstance().getCurrentInput();
+        if (!input.isEmpty()) {
+            metricPanels[3].setValue("Qty: " + input);
+        } else {
+            metricPanels[3].setValue("--");
+        }
     }
 
 }
