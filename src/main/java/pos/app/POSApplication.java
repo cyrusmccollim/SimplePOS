@@ -238,9 +238,6 @@ public class POSApplication extends JFrame {
         switch (key) {
             case NumberPad.CONFIRM -> handleConfirm();
             case NumberPad.DELETE -> handleDelete();
-            case NumberPad.SETTINGS -> switchView(SETTINGS_VIEW);
-            case NumberPad.QTY -> handleQtyMode();
-            case NumberPad.WT -> handleWtMode();
             default -> {
                 // Numeric input - apply to current mode
                 handleNumericInput();
@@ -248,20 +245,12 @@ public class POSApplication extends JFrame {
         }
     }
 
-    private void handleQtyMode() {
-        // Already in quantity mode from NumberPad
-    }
-
-    private void handleWtMode() {
-        // Already in weight mode from NumberPad
-    }
-
     private void handleNumericInput() {
         ApplicationState state = ApplicationState.getInstance();
         double inputValue = state.getCurrentInputAsDouble();
 
         if (state.hasPendingItem()) {
-            ApplicationState.InputMode mode = numberPad.getCurrentMode();
+            ApplicationState.InputMode mode = ApplicationState.getInstance().getInputMode();
             if (mode == ApplicationState.InputMode.QUANTITY) {
                 state.updatePendingQuantity(inputValue);
                 currentItemPanel.updateQuantity(inputValue);
