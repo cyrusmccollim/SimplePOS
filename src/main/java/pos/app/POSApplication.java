@@ -289,7 +289,7 @@ public class POSApplication extends JFrame implements ApplicationState.StateChan
         }
     }
 
-    private void processCheckout() {
+    public void processCheckout() {
         Cart cart = ApplicationState.getInstance().getCart();
 
         if (cart.isEmpty()) {
