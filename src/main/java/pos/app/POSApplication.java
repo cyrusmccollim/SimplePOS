@@ -4,6 +4,7 @@ import pos.model.Cart;
 import pos.ui.components.CartPanel;
 import pos.ui.components.MetricPanel;
 import pos.ui.components.NumberPad;
+import pos.ui.panels.CheckoutPanel;
 import pos.ui.panels.ProductsPanel;
 import pos.util.Logger;
 
@@ -20,6 +21,7 @@ public class POSApplication extends JFrame {
     // Panels
     private ProductsPanel productsPanel;
     private CartPanel cartPanel;
+    private CheckoutPanel checkoutPanel;
     private MetricPanel[] metricPanels;
     private NumberPad numberPad;
 
@@ -27,6 +29,7 @@ public class POSApplication extends JFrame {
     private JPanel mainContent;
     private CardLayout cardLayout;
     private static final String PRODUCTS_VIEW = "PRODUCTS";
+    private static final String CHECKOUT_VIEW = "CHECKOUT";
 
     // Current view
     private String currentView = PRODUCTS_VIEW;
@@ -101,6 +104,7 @@ public class POSApplication extends JFrame {
         // Create main panels
         productsPanel = new ProductsPanel();
         cartPanel = new CartPanel();
+        checkoutPanel = new CheckoutPanel();
 
         // Create number pad
         numberPad = new NumberPad();
@@ -119,6 +123,7 @@ public class POSApplication extends JFrame {
         mainContent.setBackground(ThemeManager.getInstance().getBackgroundColor());
 
         mainContent.add(createProductsView(), PRODUCTS_VIEW);
+        mainContent.add(createCheckoutView(), CHECKOUT_VIEW);
 
         add(mainContent, BorderLayout.CENTER);
 
@@ -126,6 +131,9 @@ public class POSApplication extends JFrame {
         JPanel rightPanel = createRightPanel();
         add(rightPanel, BorderLayout.EAST);
 
+        // Bottom: Navigation
+        JPanel navPanel = createNavigationPanel();
+        add(navPanel, BorderLayout.SOUTH);
     }
 
     private JPanel createMetricsPanel() {
@@ -150,6 +158,13 @@ public class POSApplication extends JFrame {
         return panel;
     }
 
+    private JPanel createCheckoutView() {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(ThemeManager.getInstance().getBackgroundColor());
+        panel.add(checkoutPanel, BorderLayout.CENTER);
+        return panel;
+    }
+
     private JPanel createRightPanel() {
         JPanel panel = new JPanel(new BorderLayout(10, 10));
         panel.setBackground(ThemeManager.getInstance().getBackgroundColor());
@@ -161,6 +176,31 @@ public class POSApplication extends JFrame {
 
         // Number pad
         panel.add(numberPad, BorderLayout.SOUTH);
+
+        return panel;
+    }
+
+    private JPanel createNavigationPanel() {
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
+        panel.setBackground(ThemeManager.getInstance().getPanelBackgroundColor());
+        panel.setBorder(new EmptyBorder(10, 10, 10, 10));
+
+        String[] buttonLabels = {"Products", "Checkout"};
+        String[] views = {PRODUCTS_VIEW, CHECKOUT_VIEW};
+
+        for (int i = 0; i < buttonLabels.length; i++) {
+            JButton button = new JButton(buttonLabels[i]);
+            button.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+            button.setBackground(ThemeManager.getInstance().getSecondaryColor());
+            button.setForeground(ThemeManager.getInstance().getTextColor());
+            button.setFocusable(false);
+            button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+            button.setPreferredSize(new Dimension(120, 40));
+
+            final String view = views[i];
+            button.addActionListener(e -> switchView(view));
+            panel.add(button);
+        }
 
         return panel;
     }
@@ -190,6 +230,7 @@ public class POSApplication extends JFrame {
 
     private void handleNumberPadAction(String key) {
         switch (key) {
+            case NumberPad.ENTER -> handleEnter();
             case NumberPad.DELETE -> handleDelete();
             case NumberPad.SEARCH -> productsPanel.focusSearch();
             default -> {
@@ -197,6 +238,10 @@ public class POSApplication extends JFrame {
                 updateMetricsFromInput();
             }
         }
+    }
+
+    private void handleEnter() {
+        switchView(CHECKOUT_VIEW);
     }
 
     private void handleDelete() {
@@ -211,7 +256,9 @@ public class POSApplication extends JFrame {
 
     private void handleCartUpdate() {
         updateMetrics();
-
+        if (currentView.equals(CHECKOUT_VIEW)) {
+            checkoutPanel.updateCheckout();
+        }
     }
 
     private void updateMetricsFromInput() {
@@ -224,6 +271,13 @@ public class POSApplication extends JFrame {
     private void switchView(String view) {
         currentView = view;
         cardLayout.show(mainContent, view);
+
+        // Update view-specific content
+        if (view.equals(CHECKOUT_VIEW)) {
+            checkoutPanel.updateCheckout();
+        } else if (view.equals(PRODUCTS_VIEW)) {
+            productsPanel.clearSearch();
+        }
 
         // Update window title
         setTitle("POS System - " +
