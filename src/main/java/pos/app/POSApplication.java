@@ -1,9 +1,12 @@
 package pos.app;
 
 import pos.model.Cart;
+import pos.model.Transaction;
+import pos.model.TransactionItem;
 import pos.ui.components.CartPanel;
 import pos.ui.components.MetricPanel;
 import pos.ui.components.NumberPad;
+import pos.ui.dialogs.ConfirmationDialog;
 import pos.ui.panels.CheckoutPanel;
 import pos.ui.panels.ProductsPanel;
 import pos.util.Logger;
@@ -11,6 +14,9 @@ import pos.util.Logger;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Main application window for the POS System.
@@ -233,6 +239,7 @@ public class POSApplication extends JFrame {
             case NumberPad.ENTER -> handleEnter();
             case NumberPad.DELETE -> handleDelete();
             case NumberPad.SEARCH -> productsPanel.focusSearch();
+            case NumberPad.PRINT -> handlePrint();
             default -> {
                 // Numeric input handled by ApplicationState
                 updateMetricsFromInput();
@@ -241,7 +248,12 @@ public class POSApplication extends JFrame {
     }
 
     private void handleEnter() {
-        switchView(CHECKOUT_VIEW);
+        if (currentView.equals(CHECKOUT_VIEW)) {
+            processCheckout();
+        } else {
+            // Switch to checkout view
+            switchView(CHECKOUT_VIEW);
+        }
     }
 
     private void handleDelete() {
@@ -251,6 +263,13 @@ public class POSApplication extends JFrame {
             ApplicationState.getInstance().getCart().removeItem(selectedIndex);
             cartPanel.updateCart();
             updateMetrics();
+        }
+    }
+
+    private void handlePrint() {
+        // Print current cart as receipt
+        if (!ApplicationState.getInstance().getCart().isEmpty()) {
+            processCheckout();
         }
     }
 
@@ -266,6 +285,56 @@ public class POSApplication extends JFrame {
         if (!input.isEmpty()) {
             metricPanels[3].setValue("Qty: " + input);
         }
+    }
+
+    private void processCheckout() {
+        Cart cart = ApplicationState.getInstance().getCart();
+
+        if (cart.isEmpty()) {
+            JOptionPane.showMessageDialog(this,
+                    "Cannot checkout with an empty cart.",
+                    "Empty Cart",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Confirm checkout
+        boolean confirmed = ConfirmationDialog.confirm(this,
+                "Confirm Checkout",
+                "Process this transaction?<br>Total: " +
+                        String.format("$%.2f", cart.getTotal()));
+
+        if (!confirmed) {
+            return;
+        }
+
+        // Create transaction
+        List<TransactionItem> items = new ArrayList<>();
+        cart.getItems().forEach(item -> items.add(new TransactionItem(item)));
+
+        Transaction transaction = new Transaction(
+                0,
+                LocalDateTime.now(),
+                items,
+                cart.getTotal()
+        );
+
+        // Show receipt
+        JOptionPane.showMessageDialog(this,
+                new JTextArea(transaction.generateReceipt("POS Store", "123 Main Street")),
+                "Receipt",
+                JOptionPane.PLAIN_MESSAGE);
+
+        // Clear cart
+        ApplicationState.getInstance().clearCart();
+        cartPanel.clearCart();
+        checkoutPanel.clearCheckout();
+        updateMetrics();
+
+        Logger.info("Transaction completed");
+
+        // Switch back to products view
+        switchView(PRODUCTS_VIEW);
     }
 
     private void switchView(String view) {
