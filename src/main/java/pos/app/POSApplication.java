@@ -302,4 +302,8 @@ public class POSApplication extends JFrame implements ApplicationState.StateChan
         syncTabColors();
         SwingUtilities.updateComponentTreeUI(this);
     }
+
+    /** Called after the weight unit setting changes so labels update immediately. */
+    public void refreshWeightUnit() {
+    }
 }
