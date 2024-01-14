@@ -9,6 +9,7 @@ import pos.ui.components.NumberPad;
 import pos.ui.dialogs.ConfirmationDialog;
 import pos.ui.panels.CheckoutPanel;
 import pos.ui.panels.ProductsPanel;
+import pos.util.Config;
 import pos.util.Logger;
 
 import javax.swing.*;
@@ -78,7 +79,7 @@ public class POSApplication extends JFrame {
     }
 
     private void configureWindow() {
-        setTitle("POS System");
+        setTitle(Config.getInstance().getStoreName() + " - POS System");
 
         // Set window size to 75% of screen at 16:9 aspect ratio
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -321,7 +322,7 @@ public class POSApplication extends JFrame {
 
         // Show receipt
         JOptionPane.showMessageDialog(this,
-                new JTextArea(transaction.generateReceipt("POS Store", "123 Main Street")),
+                new JTextArea(transaction.generateReceipt(Config.getInstance().getStoreName(), Config.getInstance().getStoreAddress())),
                 "Receipt",
                 JOptionPane.PLAIN_MESSAGE);
 
@@ -349,7 +350,7 @@ public class POSApplication extends JFrame {
         }
 
         // Update window title
-        setTitle("POS System - " +
+        setTitle(Config.getInstance().getStoreName() + " - " +
                 view.substring(0, 1).toUpperCase() + view.substring(1).toLowerCase());
     }
 
