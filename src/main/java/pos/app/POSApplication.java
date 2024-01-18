@@ -299,6 +299,7 @@ public class POSApplication extends JFrame implements ApplicationState.StateChan
 
     /** Called after the weight unit setting changes so labels update immediately. */
     public void refreshWeightUnit() {
+        currentItemPanel.refreshWeightUnitLabel();
         numberPad.refreshWeightUnitLabel();
     }
 }
