@@ -43,13 +43,25 @@ public class ApplicationState {
     }
 
     /**
-     * Loads products from the CSV file.
+     * Loads products from the database or CSV fallback.
      */
     private void loadProducts() {
-        String csvPath = getProductsCsvPath();
-        products = csvPath != null
-                ? ProductDAO.getInstance().loadFromCsv(csvPath)
-                : new java.util.ArrayList<>();
+        // Try to load from database first
+        products = ProductDAO.getInstance().loadAllProducts();
+
+        // If database is empty, try to import from CSV
+        if (products.isEmpty()) {
+            String csvPath = getProductsCsvPath();
+            if (csvPath != null) {
+                ProductDAO.getInstance().importFromCsv(csvPath);
+                products = ProductDAO.getInstance().loadAllProducts();
+            }
+
+            // If still empty, load directly from CSV without database
+            if (products.isEmpty() && csvPath != null) {
+                products = ProductDAO.getInstance().loadFromCsv(csvPath);
+            }
+        }
     }
 
     private String getProductsCsvPath() {
