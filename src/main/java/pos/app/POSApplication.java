@@ -1,6 +1,7 @@
 package pos.app;
 
 import pos.db.DatabaseManager;
+import pos.db.TransactionDAO;
 import pos.model.Cart;
 import pos.model.Transaction;
 import pos.model.TransactionItem;
@@ -8,6 +9,7 @@ import pos.ui.components.CartPanel;
 import pos.ui.components.MetricPanel;
 import pos.ui.components.NumberPad;
 import pos.ui.dialogs.ConfirmationDialog;
+import pos.ui.dialogs.ReceiptDialog;
 import pos.ui.panels.CheckoutPanel;
 import pos.ui.panels.ProductsPanel;
 import pos.util.Config;
@@ -55,7 +57,9 @@ public class POSApplication extends JFrame {
     }
 
     private void initialize() {
+        // Initialize database
         DatabaseManager.getInstance().initializeSchema();
+        DatabaseManager.getInstance().ensureReceiptsDirectory();
 
         // Initialize application state
         ApplicationState.getInstance().initialize();
@@ -323,22 +327,40 @@ public class POSApplication extends JFrame {
                 cart.getTotal()
         );
 
-        // Show receipt
-        JOptionPane.showMessageDialog(this,
-                new JTextArea(transaction.generateReceipt(Config.getInstance().getStoreName(), Config.getInstance().getStoreAddress())),
-                "Receipt",
-                JOptionPane.PLAIN_MESSAGE);
+        // Save transaction
+        int transactionId = TransactionDAO.getInstance().saveTransaction(transaction);
+        if (transactionId > 0) {
+            // Generate and save receipt
+            String receiptContent = transaction.generateReceipt(
+                    Config.getInstance().getStoreName(),
+                    Config.getInstance().getStoreAddress()
+            );
+            String receiptPath = TransactionDAO.getInstance().saveReceipt(transaction, receiptContent);
+            transaction.setReceiptPath(receiptPath);
 
-        // Clear cart
-        ApplicationState.getInstance().clearCart();
-        cartPanel.clearCart();
-        checkoutPanel.clearCheckout();
-        updateMetrics();
+            // Update transaction with ID
+            transaction = new Transaction(transactionId, transaction.getTimestamp(),
+                    transaction.getItems(), transaction.getTotal());
 
-        Logger.info("Transaction completed");
+            // Show receipt
+            ReceiptDialog.showReceipt(this, transaction);
 
-        // Switch back to products view
-        switchView(PRODUCTS_VIEW);
+            // Clear cart
+            ApplicationState.getInstance().clearCart();
+            cartPanel.clearCart();
+            checkoutPanel.clearCheckout();
+            updateMetrics();
+
+            Logger.info("Transaction #" + transactionId + " completed successfully");
+
+            // Switch back to products view
+            switchView(PRODUCTS_VIEW);
+        } else {
+            JOptionPane.showMessageDialog(this,
+                    "Failed to process transaction. Please try again.",
+                    "Transaction Error",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void switchView(String view) {
