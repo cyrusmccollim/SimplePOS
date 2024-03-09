@@ -18,17 +18,17 @@ repositories {
 
 dependencies {
     // FlatLaf - Modern Swing Look and Feel
-    implementation 'com.formdev:flatlaf:3.2.1'
-    implementation 'com.formdev:flatlaf-extras:3.2.1'
+    implementation 'com.formdev:flatlaf:3.4'
+    implementation 'com.formdev:flatlaf-extras:3.4'
 
     // SQLite JDBC Driver
-    implementation 'org.xerial:sqlite-jdbc:3.43.0.0'
+    implementation 'org.xerial:sqlite-jdbc:3.45.1.0'
 
     // SLF4J Simple binding for logging
     implementation 'org.slf4j:slf4j-simple:2.0.9'
 
     // Apache PDFBox for PDF generation
-    implementation 'org.apache.pdfbox:pdfbox:2.0.29'
+    implementation 'org.apache.pdfbox:pdfbox:2.0.30'
 }
 
 application {
