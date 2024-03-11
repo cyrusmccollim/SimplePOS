@@ -444,8 +444,4 @@ public class POSApplication extends JFrame {
 
         SwingUtilities.updateComponentTreeUI(this);
     }
-
-    public void refreshCart() {
-        cartPanel.updateCart();
-    }
 }
