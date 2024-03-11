@@ -2,6 +2,7 @@ package pos.ui.components;
 
 import pos.app.ApplicationState;
 import pos.app.ThemeManager;
+import pos.util.IconManager;
 import pos.util.Utility;
 
 import javax.swing.*;
@@ -108,8 +109,28 @@ public class NumberPad extends JPanel {
             button.setBackground(ThemeManager.getInstance().getAccentColor());
             button.setForeground(Color.WHITE);
 
-            button.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-            button.setText(key.charAt(0) + key.substring(1).toLowerCase());
+            switch (key) {
+                case DELETE -> {
+                    button.setIcon(IconManager.getInstance().getIcon(IconManager.DELETE, 32, 32));
+                    button.setToolTipText("Delete");
+                }
+                case ENTER -> {
+                    button.setIcon(IconManager.getInstance().getIcon(IconManager.CHECK, 32, 32));
+                    button.setToolTipText("Enter/Checkout");
+                }
+                case SETTINGS -> {
+                    button.setIcon(IconManager.getInstance().getIcon(IconManager.SETTINGS, 32, 32));
+                    button.setToolTipText("Settings");
+                }
+                case SEARCH -> {
+                    button.setIcon(IconManager.getInstance().getIcon(IconManager.SEARCH, 32, 32));
+                    button.setToolTipText("Search");
+                }
+                case PRINT -> {
+                    button.setIcon(IconManager.getInstance().getIcon(IconManager.PRINT, 32, 32));
+                    button.setToolTipText("Print Receipt");
+                }
+            }
         }
 
         button.setBorder(BorderFactory.createLineBorder(
