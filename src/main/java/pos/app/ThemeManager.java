@@ -15,6 +15,10 @@ import java.awt.*;
 public class ThemeManager {
     private static final ThemeManager INSTANCE = new ThemeManager();
 
+    public static final Color LIGHT_SURFACE        = new Color(0xFAFAFA);
+    public static final Color LIGHT_BORDER         = new Color(0xE4E4E7);
+    public static final Color DARK_SURFACE         = new Color(0x1E1E21);
+    public static final Color DARK_BORDER          = new Color(0x3F3F46);
     public static final Color LIGHT_BG = new Color(250, 250, 250);
     public static final Color LIGHT_PANEL_BG = new Color(255, 255, 255);
     public static final Color LIGHT_ACCENT = new Color(52, 106, 179);
@@ -180,4 +184,7 @@ public class ThemeManager {
     public Color getOrangeColor() {
         return darkMode ? DARK_ORANGE : LIGHT_ORANGE;
     }
+
+    public Color getSurfaceColor()        { return darkMode ? DARK_SURFACE        : LIGHT_SURFACE; }
+    public Color getBorderColor()         { return darkMode ? DARK_BORDER         : LIGHT_BORDER; }
 }
