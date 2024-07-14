@@ -268,7 +268,7 @@ public class POSApplication extends JFrame {
             // Try to confirm the pending item
             if (state.confirmPendingItem()) {
                 cartPanel.updateCart();
-                currentItemPanel.updateCartTotal();
+                cartPanel.updateCart();
                 currentItemPanel.clearDisplay();
                 numberPad.clearDisplay();
                 Logger.info("Item added to cart");
@@ -294,7 +294,7 @@ public class POSApplication extends JFrame {
         if (selectedIndex >= 0) {
             ApplicationState.getInstance().getCart().removeItem(selectedIndex);
             cartPanel.updateCart();
-            currentItemPanel.updateCartTotal();
+            cartPanel.updateCart();
         }
     }
 
@@ -306,7 +306,7 @@ public class POSApplication extends JFrame {
     }
 
     private void handleCartUpdate() {
-        currentItemPanel.updateCartTotal();
+        cartPanel.updateCart();
         if (currentView.equals(CHECKOUT_VIEW)) {
             checkoutPanel.updateCheckout();
         }
@@ -366,7 +366,7 @@ public class POSApplication extends JFrame {
             ApplicationState.getInstance().clearCart();
             cartPanel.clearCart();
             checkoutPanel.clearCheckout();
-            currentItemPanel.updateCartTotal();
+            cartPanel.updateCart();
             currentItemPanel.clearDisplay();
 
             Logger.info("Transaction #" + transactionId + " completed successfully");
