@@ -225,7 +225,7 @@ public class POSApplication extends JFrame implements ApplicationState.StateChan
         }
     }
 
-    private void handleConfirm() {
+    public void handleConfirm() {
         ApplicationState state = ApplicationState.getInstance();
 
         if (state.hasPendingItem()) {
