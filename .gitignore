@@ -1,7 +1,6 @@
-.idea/
-out/
-*.iml
-.gradle/
-build/
+.*
+!.gitignore
 *.db
 receipts/
+build/
+libs/
