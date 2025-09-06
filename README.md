@@ -10,6 +10,15 @@ This project served as an exercise with UI design and managing complex states in
 *   **Transaction Management:** A complete checkout workflow including cart management, total calculations, and receipt generation.
 *   **Persistence:** Local SQLite integration to log and review previous transactions.
 
+### Interface
+| Product Catalog | Checkout |
+| :--- | :--- |
+| ![Products](demo/screenshots/products.png) | ![Checkout](demo/screenshots/checkout.png) |
+
+| Transaction History | Settings |
+| :--- | :--- |
+| ![History](demo/screenshots/history.png) | ![Settings](demo/screenshots/settings.png) |
+
 ### Tech Stack
 *   **Language:** Java 17
 *   **UI Framework:** Java Swing
