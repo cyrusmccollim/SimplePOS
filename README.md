@@ -53,4 +53,4 @@ This project served as an exercise with UI design and managing complex states in
 The system uses a local `.db` file managed by SQLite. On first launch, the application initializes the following:
 *   `products`: Stores item metadata, pricing, and category.
 *   `transactions`: Records total, timestamp, and item counts.
-*   `transaction_items`: A table for detailed transaction history.
+*   `transaction_items`: A table for detailed transcation history.
