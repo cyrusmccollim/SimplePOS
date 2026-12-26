@@ -6,18 +6,17 @@ A desktop retail application built with Java and Swing to handle grocery sales. 
 This project served as an exercise with UI design and managing complex states in Java.
 
 ### Features
-*   **Product Catalog:** A searchable interface for quick item selection.
-*   **Transaction Management:** A complete checkout workflow including cart management, total calculations, and receipt generation.
-*   **Persistence:** Local SQLite integration to log and review previous transactions.
+*   A searchable products interface for quick item selection.
+*   A complete checkout workflow including cart management, total calculations, and receipt generation.
+*   Local SQLite integration to log and review previous transactions.
 
 ### Interface
-| Product Catalog | Checkout |
-| :--- | :--- |
-| ![Products](demo/screenshots/products.png) | ![Checkout](demo/screenshots/checkout.png) |
-
-| Transaction History | Settings |
-| :--- | :--- |
-| ![History](demo/screenshots/history.png) | ![Settings](demo/screenshots/settings.png) |
+<p>
+  <img src="demo/products.png" alt="Products" width="49%" />
+  <img src="demo/checkout.png" alt="Checkout" width="49%" />
+  <img src="demo/history.png" alt="History" width="49%" />
+  <img src="demo/settings.png" alt="Settings" width="49%" />
+</p>
 
 ### Tech Stack
 *   **Language:** Java 17
